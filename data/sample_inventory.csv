@@ -1,0 +1,13 @@
+product,category,current_stock,unit_cost,selling_price,daily_sales,expiry_date,supplier_lead_days
+Fresh Milk,Dairy,35,28,40,14,2026-12-11,2
+Yogurt Cup,Dairy,18,18,30,9,2026-12-13,3
+Brown Bread,Bakery,12,22,35,8,2026-12-10,1
+Basmati Rice 5kg,Staples,160,260,340,3,2027-08-05,6
+Cooking Oil 1L,Staples,24,105,135,7,2027-06-06,5
+Potato Chips,Snacks,90,10,20,4,2027-03-18,4
+Orange Juice,Beverages,8,45,65,6,2027-01-01,4
+Shampoo 200ml,Personal Care,75,68,99,2,,7
+Dish Soap,Home Care,14,35,55,5,,5
+Chocolate Bar,Snacks,110,12,25,5,2027-02-27,4
+Toothpaste,Personal Care,9,42,65,4,,6
+Instant Noodles,Staples,200,9,15,6,2027-05-12,3

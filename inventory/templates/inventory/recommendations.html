@@ -1,0 +1,6 @@
+{% extends 'inventory/base.html' %}{% block title %}Recommendations | StockSense AI{% endblock %}{% block content %}
+<h1 class="fw-bold mb-1">Business recommendations</h1><p class="text-secondary">Actions generated from inventory calculations and explicit business rules.</p>
+{% if empty %}<div class="alert alert-info">Upload inventory data to see recommendations.</div>{% else %}
+<div class="panel"><h5>Recommended actions</h5><ul class="recommend-list">{% for rec in recommendations %}<li>{{ rec }}</li>{% endfor %}</ul></div>
+<div class="panel mt-3"><h5>Expiry watchlist (next 30 days)</h5>{% if expiry %}<div class="table-responsive"><table class="table"><thead><tr><th>Product</th><th>Stock</th><th>Expiry date</th><th>Days left</th><th>Estimated at-risk cost</th></tr></thead><tbody>{% for e in expiry %}<tr><td>{{ e.product }}</td><td>{{ e.current_stock }}</td><td>{{ e.expiry_date|date:"d M Y" }}</td><td>{{ e.expiry_days }}</td><td>₹{{ e.expiry_risk_cost|floatformat:0 }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="text-success mb-0">No near-expiry items found.</p>{% endif %}</div>
+{% endif %}{% endblock %}

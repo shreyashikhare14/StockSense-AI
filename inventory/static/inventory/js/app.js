@@ -1,0 +1,1 @@
+document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll(".alert").forEach((a)=>{setTimeout(()=>{if(window.bootstrap) bootstrap.Alert.getOrCreateInstance(a).close()},7000)})});

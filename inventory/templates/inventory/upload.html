@@ -1,0 +1,5 @@
+{% extends 'inventory/base.html' %}{% block title %}Upload CSV | StockSense AI{% endblock %}
+{% block content %}<div class="row justify-content-center"><div class="col-lg-8"><span class="eyebrow">DATA IMPORT</span><h1 class="fw-bold">Upload inventory</h1><p class="text-secondary">Import your shop's inventory CSV. A successful upload replaces the current inventory dataset.</p>
+<div class="panel"><form method="post" enctype="multipart/form-data">{% csrf_token %}<label class="form-label fw-semibold">Choose CSV file</label><input class="form-control mb-3" type="file" name="csv_file" accept=".csv" required><button class="btn btn-primary">Analyse inventory</button><a class="btn btn-outline-secondary ms-2" href="{% url 'download_sample' %}">Download sample CSV</a></form></div>
+<div class="panel mt-3"><h5>Required columns</h5><code>product, category, current_stock, unit_cost, selling_price, daily_sales, expiry_date, supplier_lead_days</code><p class="small text-secondary mt-2 mb-0">Use YYYY-MM-DD dates. Leave expiry_date blank for non-perishable goods. Currency values are treated as INR.</p></div>
+</div></div>{% endblock %}

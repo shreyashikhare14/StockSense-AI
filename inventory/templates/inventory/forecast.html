@@ -1,0 +1,183 @@
+
+{% extends 'base.html' %}
+
+{% block title %}ML Demand Forecast - StockSense AI{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-3">AI Demand Forecast</h2>
+
+    <p class="text-muted">
+        Random Forest based product demand prediction
+    </p>
+
+    {% if empty %}
+
+        <div class="alert alert-warning">
+            Upload inventory data first.
+        </div>
+
+    {% else %}
+
+        <form method="get" class="mb-4">
+
+            <label class="form-label">Select Product</label>
+
+            <div class="d-flex gap-2">
+
+                <select name="product" class="form-select">
+
+                    {% for p in products %}
+
+                    <option value="{{ p }}"
+                    {% if p == selected_product %}selected{% endif %}>
+                        {{ p }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <button class="btn btn-primary">
+                    Predict
+                </button>
+
+            </div>
+
+        </form>
+
+        {% if error %}
+
+            <div class="alert alert-danger">
+                {{ error }}
+            </div>
+
+        {% else %}
+
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-6">
+
+                    <div class="card shadow-sm p-3">
+
+                        <h5>7-Day Predicted Demand</h5>
+
+                        <h2 class="text-primary">
+                            {{ forecast_7.total_predicted_demand }}
+                            Units
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="card shadow-sm p-3">
+
+                        <h5>30-Day Predicted Demand</h5>
+
+                        <h2 class="text-success">
+                            {{ forecast_30.total_predicted_demand }}
+                            Units
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card shadow-sm p-3 mb-4">
+
+                <h5>Daily Demand Prediction</h5>
+
+                <canvas id="forecastChart"></canvas>
+
+            </div>
+
+            <div class="card shadow-sm p-3">
+
+                <h5>Daily Forecast Details</h5>
+
+                <div class="table-responsive">
+
+                    <table class="table table-striped">
+
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Predicted Sales</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for row in forecast_30.daily_predictions.itertuples %}
+
+                            <tr>
+                                <td>{{ row.date|date:"d M Y" }}</td>
+                                <td>{{ row.predicted_sales }}</td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            {{ chart_labels|json_script:"forecast-labels" }}
+            {{ chart_values|json_script:"forecast-values" }}
+
+            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+            <script>
+                const labels = JSON.parse(
+                    document.getElementById("forecast-labels").textContent
+                );
+
+                const values = JSON.parse(
+                    document.getElementById("forecast-values").textContent
+                );
+
+                new Chart(
+                    document.getElementById("forecastChart"),
+                    {
+                        type: "line",
+
+                        data: {
+                            labels: labels,
+
+                            datasets: [{
+                                label: "Predicted Sales",
+                                data: values,
+                                borderWidth: 2,
+                                tension: 0.3
+                            }]
+                        },
+
+                        options: {
+                            responsive: true,
+                            scales: {
+                                y: {
+                                    beginAtZero: true
+                                }
+                            }
+                        }
+                    }
+                );
+            </script>
+
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

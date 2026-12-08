@@ -1,0 +1,6 @@
+{% extends 'inventory/base.html' %}{% block title %}Products | StockSense AI{% endblock %}{% block content %}
+<h1 class="fw-bold mb-1">Product analysis</h1><p class="text-secondary">Demand estimates, days of cover and suggested replenishment.</p>
+{% if empty %}<div class="alert alert-info">No products loaded. <a href="{% url 'upload_csv' %}">Upload a CSV</a>.</div>{% else %}
+<div class="panel table-responsive"><table class="table table-hover align-middle"><thead><tr><th>Product</th><th>Category</th><th>Daily sales</th><th>Forecast demand (30d)</th><th>Stock</th><th>Days cover</th><th>Risk</th><th>Reorder qty</th><th>Purchase cost</th></tr></thead><tbody>
+{% for r in rows %}<tr><td class="fw-semibold">{{ r.product }}</td><td>{{ r.category }}</td><td>{{ r.daily_sales|floatformat:1 }}</td><td>{{ r.forecast_demand }}</td><td>{{ r.current_stock }}</td><td>{{ r.days_of_cover|floatformat:1 }}</td><td><span class="badge {% if r.risk == 'High' %}text-bg-danger{% elif r.risk == 'Medium' %}text-bg-warning{% else %}text-bg-success{% endif %}">{{ r.risk }}</span></td><td>{{ r.reorder_qty }}</td><td>₹{{ r.reorder_cost|floatformat:0 }}</td></tr>{% endfor %}
+</tbody></table></div>{% endif %}{% endblock %}
