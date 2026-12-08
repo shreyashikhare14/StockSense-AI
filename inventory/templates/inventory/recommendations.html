@@ -1,4 +1,4 @@
-{% extends 'inventory/base.html' %}{% block title %}Recommendations | StockSense AI{% endblock %}{% block content %}
+{% extends 'base.html' %}{% block title %}Recommendations | StockSense AI{% endblock %}{% block content %}
 <h1 class="fw-bold mb-1">Business recommendations</h1><p class="text-secondary">Actions generated from inventory calculations and explicit business rules.</p>
 {% if empty %}<div class="alert alert-info">Upload inventory data to see recommendations.</div>{% else %}
 <div class="panel"><h5>Recommended actions</h5><ul class="recommend-list">{% for rec in recommendations %}<li>{{ rec }}</li>{% endfor %}</ul></div>
